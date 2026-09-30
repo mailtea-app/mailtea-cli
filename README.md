@@ -75,15 +75,18 @@ mailtea emails list [--status <s>] [--limit <n>] [--offset <n>] [--tag-name <n>]
 mailtea emails get|cancel <id>
 mailtea emails reschedule <id> --scheduled-at <iso>
 mailtea emails analytics [--from-date <iso>] [--to-date <iso>]
-mailtea posts create --publication-id <pub> --subject <s> (--html <h> | --template-id <id>) [--text <t>] [--from <a>] [--reply-to <a>] [--name <n>] [--kind newsletter|broadcast]
+mailtea posts create --publication-id <pub> --subject <s> (--html <h> | --template-id <id>) [--text <t>] [--from <a>] [--reply-to <a>] [--name <n>] [--kind newsletter|broadcast] [--segment-id <id>]
 mailtea posts list --publication-id <pub> [--limit <n>] [--offset <n>] [--status <s>] [--kind newsletter|broadcast]
 mailtea posts get|delete <post-id>
-mailtea posts update <post-id> [--subject <s>] [--html <h>] [--text <t>] [--from <a>] [--reply-to <a>] [--name <n>]
+mailtea posts update <post-id> [--subject <s>] [--html <h>] [--text <t>] [--from <a>] [--reply-to <a>] [--name <n>] [--segment-id <id> | --clear-segment-id]
 mailtea posts send <post-id> [--scheduled-at <iso>]
 mailtea posts send-test <post-id> --to <addr> --from <addr> [--reply-to <addr>]
 
 mailtea contacts create|list|get|update|delete --publication-id <pub> ...
-mailtea segments create|list|get|update|delete --publication-id <pub> ...
+mailtea segments create --publication-id <pub> --name <n> [--description <d>] [--status-filter <s>] [--query-filter <q>] [--inactive-days <n>]
+mailtea segments list --publication-id <pub> [--limit <n>] [--after <cursor>]
+mailtea segments get|delete <segment-id> --publication-id <pub>
+mailtea segments update <segment-id> --publication-id <pub> [--name <n>] [--description <d>] [--status-filter <s>] [--query-filter <q>] [--inactive-days <n> | --clear-inactive-days]
 mailtea tags create|list|get|update|delete --publication-id <pub> ...
 mailtea senders create|list|get|update|delete --publication-id <pub> [--name <n>] [--email <a>] [--reply-to <a>] [--is-default]
 mailtea suppressions add|remove --email <a> [--email <a> ...] [--reason <r>]
