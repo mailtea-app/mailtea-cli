@@ -109,12 +109,13 @@ mailtea domains claims get|verify|cancel <claim-id> --publication-id <pub>
 mailtea domains tracking create|list|verify|delete --publication-id <pub> --domain-id <id> ...
 mailtea webhooks create|list|get|update|delete --publication-id <pub> [--event <e> ...]
 mailtea contact-properties create|list|update|delete ...        # team-scoped, no --publication-id
-mailtea api-keys create|list|revoke ...
+mailtea api-keys create|list|current|revoke ...
 mailtea templates create|list|get|update|publish|duplicate|delete --publication-id <pub> ...
 mailtea inbound list --publication-id <pub> [--limit <n>] [--cursor <c>]
 mailtea inbound get|attachments <id>
 mailtea inbound attachment <id> <attachment-id>
-mailtea inbound reply <id> (--html <h> | --text <t>) [--from <addr>] [--from-name <n>] [--subject <s>] [--cc <a>] [--bcc <a>] [--idempotency-key <k>]
+mailtea inbound reply <id> (--html <h> | --text <t>) [--from <addr>] [--from-name <n>] [--subject <s>] [--cc <a>] [--bcc <a>] [--attach <file> ...] [--idempotency-key <k>]
+#   --attach is repeatable: each file goes as base64 under its base name, up to 20 files and 6 MiB together.
 
 mailtea login --api-key mt_pat_xxx [--base-url <url>]
 mailtea version | help
